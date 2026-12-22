@@ -478,12 +478,6 @@ function readFileManifestList(reader: Reader): FileEntry[] {
   });
 }
 
-function reverseBytes(input: Uint8Array): Uint8Array {
-  const out = new Uint8Array(input.length);
-  for (let i = 0; i < input.length; i++) out[i] = input[input.length - 1 - i] ?? 0;
-  return out;
-}
-
 interface JsonManifestShape {
   ManifestFileVersion?: string;
   AppNameString?: string;
@@ -530,12 +524,17 @@ function parseJsonManifest(bytes: Uint8Array): BinaryManifest {
       size: blobToNumber(cp.Size ?? ""),
     }));
     const fileSize = chunkParts.reduce((acc, cp) => acc + cp.size, 0);
-    // JSON FileHash is a blob-encoded 160-bit little-endian integer; reverse to canonical hex.
-    const hashLeBytes = bigintToLeBytes(blobToBigInt(entry.FileHash ?? ""), 20);
+    // JSON FileHash is the canonical SHA1, blob-encoded as three decimal digits per byte.
+    // Decoding the blob to an integer and writing it back little-endian restores that original
+    // byte order, so the result is already canonical. Reversing it again mirrors the digest and
+    // fails every file at the first verify. legendary/models/json_manifest.py:157 stops at
+    // `blob_to_num(FileHash).to_bytes(20, 'little')` for the same reason. Verified 2026-09-21
+    // against a live UE 5.1 marketplace manifest (Vehicle Variety Pack Volume 2).
+    const hashBytes = bigintToLeBytes(blobToBigInt(entry.FileHash ?? ""), 20);
     return {
       filename: entry.Filename ?? "",
       fileSize,
-      fileHash: bytesToHex(reverseBytes(hashLeBytes)),
+      fileHash: bytesToHex(hashBytes),
       chunkParts,
     };
   });
