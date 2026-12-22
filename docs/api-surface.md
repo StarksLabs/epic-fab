@@ -91,7 +91,7 @@ Verified field set (from FortniteEndpointsDocumentation/Token.md, observed in eg
   "client_id": "34a02cf8f4414e29b15921876da36f9a",
   "internal_client": true,
   "client_service": "launcher",
-  "displayName": "GeraldStarks",
+  "displayName": "ExampleUser",
   "app": "launcher",
   "in_app_id": "abc123def456...",             // = account_id
   "product_id": "prod-fn",
