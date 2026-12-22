@@ -164,7 +164,7 @@ Tried that road. The Launcher under Wine is fragile, slow, breaks on every Epic 
 <details>
 <summary><b>Does this work with Unreal Engine on Linux?</b></summary>
 
-Yes. The downloaded `.uasset` / `.uproject` content is the same content the Launcher delivers on Windows / Mac. UE 5.x on Linux opens it natively. Engine-version-aware: `epic-fab` defaults to `UE_5.7` and picks the matching artifact from each asset's available engine builds.
+Yes. The downloaded `.uasset` / `.uproject` content is the same content the Launcher delivers on Windows / Mac. UE 5.x on Linux opens it natively. Engine-version-aware: `epic-fab` defaults to `UE_5.9` (the current release, out 2026-12-10) and picks the matching artifact from each asset's available engine builds; when an asset has no 5.9 build it takes the newest older one, which UE opens fine. Pick another with `--engine UE_X.Y`.
 
 </details>
 

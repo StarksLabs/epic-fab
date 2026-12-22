@@ -38,7 +38,7 @@ Commands:
   logout                     Delete persisted auth tokens
 
 Options:
-  --engine <version>         UE engine version for artifact selection (default: UE_5.7)
+  --engine <version>         UE engine version for artifact selection (default: UE_5.9)
   -h, --help                 Show this help
   -v, --version              Show version
   --into <dir>               download: target directory (default .)
@@ -406,10 +406,10 @@ async function main(argv: string[]): Promise<number> {
   }
 
   const rest = argv.slice(1);
-  const engineVersion = findFlagValue(argv, "--engine") ?? "UE_5.7";
+  const engineVersion = findFlagValue(argv, "--engine") ?? "UE_5.9";
 
   if (!ENGINE_VERSION_RE.test(engineVersion)) {
-    console.error(`Invalid --engine value: "${engineVersion}". Expected format: UE_X.Y (e.g., UE_5.7)`);
+    console.error(`Invalid --engine value: "${engineVersion}". Expected format: UE_X.Y (e.g., UE_5.9)`);
     return EXIT_USER_ERROR;
   }
 
