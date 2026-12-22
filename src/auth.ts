@@ -13,7 +13,11 @@ import { createInterface } from "node:readline/promises";
 const CLIENT_ID = "34a02cf8f4414e29b15921876da36f9a";
 const CLIENT_SECRET = "daafbccc737745039dffe53d94fc76cf";
 const TOKEN_ENDPOINT = "https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token";
-const BROWSER_AUTH_URL = `https://www.epicgames.com/id/api/redirect?clientId=${CLIENT_ID}&responseType=code`;
+// The redirect endpoint mints the code from the browser's Epic session cookie, so visiting it
+// while signed out returns a JSON body with every field null. Wrapping it in the login page
+// (what legendary.gl/epiclogin resolves to) works signed in or signed out.
+const REDIRECT_URL = `https://www.epicgames.com/id/api/redirect?clientId=${CLIENT_ID}&responseType=code`;
+const BROWSER_AUTH_URL = `https://www.epicgames.com/id/login?redirectUrl=${encodeURIComponent(REDIRECT_URL)}`;
 
 // docs/api-surface.md §4.2 — Legendary's UA verbatim; required for some Cloudflare-fronted endpoints.
 const EPIC_USER_AGENT = "UELauncher/11.0.1-14907503+++Portal+Release-Live Windows/10.0.19041.1.256.64bit";
