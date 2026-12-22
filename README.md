@@ -26,7 +26,7 @@
 [![Epic Games](https://img.shields.io/badge/Epic%20Games-compatible-313131?style=flat&logo=epicgames&logoColor=white)](https://store.epicgames.com/)
 [![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?style=flat&logo=anthropic&logoColor=white)](https://www.anthropic.com/claude-code)
 [![Built with PAI](https://img.shields.io/badge/Built%20with-PAI-8B5CF6?style=flat&logo=github&logoColor=white)](https://github.com/danielmiessler/PAI)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/cmTXqECZ)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/V448ePyCPs)
 
 <br/>
 
